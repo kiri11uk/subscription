@@ -232,7 +232,7 @@ function advanced_settings() {
   vm_prompt_verbose "no"
   prompt_router_input "BRG" "WAN BRIDGE" "Set a WAN Bridge" "vmbr0"
   echo -e "${DGN}Using WAN Bridge: ${BGN}$BRG${CL}"
-  prompt_router_input "LAN_BRG" "LAN BRIDGE" "Set a LAN Bridge" "vmbr0"
+  prompt_router_input "LAN_BRG" "LAN BRIDGE" "Set a LAN Bridge" "vmbr1"
   echo -e "${DGN}Using LAN Bridge: ${BGN}$LAN_BRG${CL}"
   prompt_router_ip "LAN_IP_ADDR" "LAN IP ADDRESS" "Set a router IP" "${LAN_IP_ADDR:-192.168.88.1}" "LAN IP ADDRESS"
   prompt_router_ip "LAN_NETMASK" "LAN NETMASK" "Set a router netmask" "${LAN_NETMASK:-255.255.255.0}" "LAN NETMASK"
