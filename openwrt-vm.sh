@@ -189,22 +189,22 @@ function prompt_router_mtu() {
 
 function default_settings() {
   VMID=$(get_valid_nextid)
-  vm_apply_machine_type "i440fx"
-  HN="openwrt"
-  CORE_COUNT="1"
-  RAM_SIZE="256"
-  CPU_TYPE=""
+  vm_apply_machine_type "q35"
+  HN="OpenWRT"
+  CORE_COUNT="2"
+  RAM_SIZE="2048"
+  CPU_TYPE="host"
   DISK_CACHE=""
   BRG="vmbr0"
-  LAN_BRG="vmbr0"
+  LAN_BRG="vmbr1"
   MAC=$GEN_MAC
   LAN_MAC=$GEN_MAC_LAN
   VLAN=""
   LAN_VLAN=""
-  LAN_IP_ADDR="192.168.1.1"
+  LAN_IP_ADDR="192.168.88.1"
   LAN_NETMASK="255.255.255.0"
   MTU=""
-  START_VM="yes"
+  START_VM="no"
   METHOD="default"
   DISK_SIZE="1G"
   echo -e "${CONTAINERID}${BOLD}${DGN}VMID: ${BGN}${VMID}${CL}"
@@ -220,13 +220,13 @@ function default_settings() {
 
 function advanced_settings() {
   METHOD="advanced"
-  CPU_TYPE=""
+  CPU_TYPE="host"
   DISK_CACHE=""
-  vm_apply_machine_type "i440fx"
+  vm_apply_machine_type "q35"
   vm_prompt_vmid "${VMID:-$(get_valid_nextid)}"
-  vm_prompt_hostname "openwrt"
-  vm_prompt_cpu_cores "1"
-  vm_prompt_ram "256"
+  vm_prompt_hostname "OpenWRT"
+  vm_prompt_cpu_cores "2"
+  vm_prompt_ram "2048"
   vm_prompt_disk_size "1G"
   vm_prompt_keyboard
   vm_prompt_verbose "no"
@@ -234,14 +234,14 @@ function advanced_settings() {
   echo -e "${DGN}Using WAN Bridge: ${BGN}$BRG${CL}"
   prompt_router_input "LAN_BRG" "LAN BRIDGE" "Set a LAN Bridge" "vmbr0"
   echo -e "${DGN}Using LAN Bridge: ${BGN}$LAN_BRG${CL}"
-  prompt_router_ip "LAN_IP_ADDR" "LAN IP ADDRESS" "Set a router IP" "${LAN_IP_ADDR:-192.168.1.1}" "LAN IP ADDRESS"
+  prompt_router_ip "LAN_IP_ADDR" "LAN IP ADDRESS" "Set a router IP" "${LAN_IP_ADDR:-192.168.88.1}" "LAN IP ADDRESS"
   prompt_router_ip "LAN_NETMASK" "LAN NETMASK" "Set a router netmask" "${LAN_NETMASK:-255.255.255.0}" "LAN NETMASK"
   prompt_router_mac "MAC" "WAN MAC ADDRESS" "Set a WAN MAC Address" "$GEN_MAC" "WAN MAC address"
   prompt_router_mac "LAN_MAC" "LAN MAC ADDRESS" "Set a LAN MAC Address" "$GEN_MAC_LAN" "LAN MAC address"
   prompt_router_vlan "VLAN" "VLAN1" "WAN VLAN" "Set a WAN Vlan (leave blank for default)" ""
   prompt_router_vlan "LAN_VLAN" "VLAN2" "LAN VLAN" "Set a LAN Vlan" "999"
   prompt_router_mtu
-  vm_prompt_start_vm "yes"
+  vm_prompt_start_vm "no"
 
   if vm_confirm_advanced_settings "Ready to create OpenWrt VM?"; then
     echo -e "${RD}Creating a OpenWrt VM using the above advanced settings${CL}"
@@ -252,7 +252,7 @@ function advanced_settings() {
   fi
 }
 
-vm_start_script "Use Default Settings?\n\nDefaults:\n• 1 CPU Core\n• 256 MB RAM\n• 1 GB Disk" 13 58
+vm_start_script "Use Default Settings?\n\nDefaults:\n• 2 CPU Core\n• 2048 MB RAM\n• 1 GB Disk" 13 58
 post_to_api_vm
 
 vm_select_storage "$HN"
@@ -324,6 +324,8 @@ $STD send_line_to_vm "uci set network.lan.device=eth0"
 $STD send_line_to_vm "uci set network.lan.proto=static"
 $STD send_line_to_vm "uci set network.lan.ipaddr=${LAN_IP_ADDR}"
 $STD send_line_to_vm "uci set network.lan.netmask=${LAN_NETMASK}"
+$STD send_line_to_vm "uci set system.@system[0].zonename='Europe/Moscow'"
+$STD send_line_to_vm "uci set system.@system[0].clock_hourcycle='h23'"
 $STD send_line_to_vm "uci commit"
 $STD send_line_to_vm "poweroff"
 msg_ok "Network interfaces configured in OpenWrt"
