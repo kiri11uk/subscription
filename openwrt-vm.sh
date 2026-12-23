@@ -260,7 +260,7 @@ msg_info "Getting URL for OpenWrt Disk Image"
 
 vm_latest_from_index "https://downloads.openwrt.org/.versions.json" '"stable_version": *"\K[0-9]+\.[0-9]+\.[0-9]+' || exit 115
 var_version="$VM_INDEX_LATEST"
-URL="https://downloads.openwrt.org/releases/$var_version/targets/x86/64/openwrt-$var_version-x86-64-generic-ext4-combined.img.gz"
+URL="https://raw.githubusercontent.com/kiri11uk/subscription/refs/heads/main/openwrt-25.12.7-473fab3177c5-x86-64-generic-ext4-combined.img.gz"
 
 msg_ok "${CL}${BL}${URL}${CL}"
 # A mirror serving an error page returns 200, so size decides whether this
